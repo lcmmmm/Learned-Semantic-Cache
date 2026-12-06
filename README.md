@@ -1,7 +1,5 @@
 # Learned Semantic Cache for LLM Serving
 
-EECE 568 course project (UBC, 2026W1) — Xin Chen, Yujie Lin.
-
 A semantic cache answers a new question with the stored answer of a similar, previously
 answered question. We compare seven verifiers that decide whether a cached answer can be
 reused, from exact string matching to a fine-tuned cross-encoder, on Quora Question Pairs
