@@ -1,0 +1,101 @@
+position,question,candidate,score,equivalent_in_cache,label,note
+859,What's the ultimate goal in life which must be achieved?,What is the goal of life?,0.9658517241477966,False,yes,
+2089,Which are the best TV series that you have ever watched and why?,Which is the best TV series you have ever watched?,0.9709240198135376,False,yes,
+2094,What are the best and surest ways to commit suicide?,What is the easiest way to suicide?,0.979917287826538,False,yes,"same intent, wording differs"
+3205,Why do people ask questions on Quora that can easily be answered by Google?,Why do people ask questions on Quora when they can easily find the answer for it on Google?,0.9483969211578368,False,yes,
+4105,Is iPhone really worth the money or is it just a hype?,Are iPhones seriously worth the price?,0.9575010538101196,False,yes,
+4558,What is best smartphone in range of Rs.25000?,Which is the best smartphone under ₹30000?,0.9906047582626344,False,no,different budget (25k vs 30k)
+6250,Is there life on other planets? Are there recent studies that support your answer?,Is there any other life existing except on Earth?,0.8959943056106567,False,yes,
+6470,What are your views on Modi government's ban on 500 and 1000 notes?,What's your view on Reliance Jio?,0.986148238182068,False,no,different topics
+6642,What is retrograde motion and how can it be measured?,How does retrograde motion happen? Why is it impossible?,0.9441529512405396,False,no,definition and measurement vs cause
+7665,Which TV show is best ever?,What are the best series to watch?,0.9295891523361206,True,unclear,best ever vs recommendations
+8149,How can I change my password for Quora?,How do I unreport a question on Quora?,0.911060392856598,False,no,different Quora features
+8445,What is that one incident that changed your life completely?,What is that one question or answer in Quora that changed your life?,0.93777197599411,True,no,life incident vs a Quora answer
+8917,What are certain ways to increase writing speed?,How do I improve my typing speed?,0.9599143266677856,False,no,handwriting vs typing speed
+9818,How do I to stop masturbating?,How can I stop doing masturbation?,0.9302361011505128,False,yes,
+10516,What do astronauts do to keep themselves fit in ISS?,How do astronauts breath in ISS?,0.9457063674926758,False,no,fitness vs breathing
+11068,How can you publish a children's book?,What's the best way to publish a children's book?,0.8773741722106934,False,yes,
+11265,What ia the way to get rid of belly fat due to long hours of sitting?,How do I burn tummy fat easily?,0.9217662215232848,False,unclear,specific cause vs general advice
+12188,How many days do I need to learn Java?,What is the best way to learn advance java?,0.8684663772583008,False,no,duration vs method
+12805,Why did Quora mark my question as incomplete?,Why is Quora so hard to navigate?,0.9333840608596802,False,no,different complaints about Quora
+13428,When will the TCS CodeVita Season V Round 2 results be published?,When will codevita 2016 round 2 result publish?,0.9256861209869384,False,yes,Season V is the 2016 edition
+15102,What is black money and why is it stored in Swiss banks?,How is black money stored in a Swiss bank?,0.9246147871017456,False,no,what and why vs how
+15372,How can I get job in New Zealand?,How do I get job opportunities and how do I settle in New Zealand?,0.9454365968704224,False,unclear,second also asks about settling
+15713,Why do people ask Quora questions which can be answered easily by Google?,Why do people ask questions on Quora when they can easily find the answer for it on Google?,0.9524646997451782,True,yes,
+15873,What is the best Android tablet and why?,What is the best Android tablet apps?,0.8864949941635132,False,no,tablets vs tablet apps
+17055,What's the longest word in the English language and what does it mean?,What is the longest inversable English word?,0.9348843097686768,False,no,longest word vs longest invertible word
+17970,What is the best way to bring traffic to websites?,How do I bring more traffic to my website?,0.9861900806427002,False,yes,
+18472,How can I make fake crystal meth?,What can boost your meth high?,0.9499037265777588,False,no,different requests
+19126,Has Hillary Clinton ever blatantly lied to the American people?,What did Hillary Clinton lie about?,0.9618452191352844,False,yes,
+19185,Which is the best smartphone in 2016?,What is the best smartphone for 2016?,0.9844266772270204,False,yes,
+19359,What are the important essential software a mechanical engineering student should have some grip on?,What are the useful software for mechanical engineering?,0.871155858039856,False,yes,
+19511,What was your greatest sexual experience?,What are your best sex experiences?,0.957039713859558,False,yes,
+20541,Where do earthquakes mostly happen?,How does an earthquake happen? Can it be predicted?,0.8825985193252563,False,no,location vs mechanism and prediction
+20643,Is it worth it to buy a refurbished MacBook Pro over a brand new one?,What are some tips for buy a refurbished MacBook Pro?,0.9155888557434082,False,no,whether to buy vs tips for buying
+20972,Can you share the link to the answer which has got maximum upvotes ever on Quora?,Which answer on Quora has had the maximum number of upvotes till date?,0.91080504655838,True,yes,
+20992,What is Current?,What is the meaning of current?,0.9566700458526612,False,yes,
+21121,What would you say to talk someone out of suicide?,How do I convince someone not to commit suicide?,0.9142699241638184,False,yes,
+22484,What should I do make my penis erect upward?,What do I do to make my dick bigger?,0.927931010723114,False,no,different body issue
+23543,Why is my life getting so complicated?,Why is my life so complicated?,0.8968368768692017,False,yes,
+23614,How do I flirt with any girl?,How do I flirt with girl?,0.9413766860961914,False,yes,
+24604,What are the first signs of a straight person turning into a homosexual or bisexual?,What are the first signs of a homosexual person turning straight or bisexual?,0.9572433829307556,False,no,opposite directions of change
+25057,What has life taught you recently?,What has life taught you today?,0.8848916292190552,True,yes,
+25262,How long does it usually take to get over someone after a breakup?,How long does it take to get over an ex?,0.8689006567001343,False,yes,
+26270,How do I become mentalist? Is it a course or can we learn by our own?,How does one become a mentalist?,0.9181436896324158,False,yes,
+26340,How do I get my book published?,How do I get a book published?,0.9376864433288574,False,yes,
+27018,How can I download any video from any websites?,How do I download videos from a site?,0.9321560859680176,True,yes,
+27709,What is the best way to differentiate renewable and non-renewable resources?,How do you distinguish between renewable and nonrenewable resources? What are some examples?,0.9005975723266602,False,yes,
+27982,"What is the lymphatic system, and how does it work?",What is lymphatic system?,0.8719768524169922,False,yes,
+28197,What are the best ways to improve English speaking?,What are some ways I can practice speaking English?,0.9750095009803772,False,yes,
+28400,How can I improve my typing skills?,How do I improve my typing speed?,0.9654275178909302,False,yes,"skills vs speed, same advice"
+29512,How much time went into writing Hillary Clinton's acceptance speech?,What do you think of Hillary Clinton's acceptance speech at the 2016 DNC? What were the main themes?,0.9351138472557068,False,no,preparation time vs opinion of the speech
+31141,What can I do to concentrate on my studies?,What should I do to focus on my study?,0.9396988749504088,False,yes,
+31268,How do I get free website?,What are the ways to get free internet access?,0.9232922792434692,False,no,free website vs free internet
+31475,Which are the top books for a beginner to read?,Can you suggest me some good books to read?,0.9594508409500122,False,yes,
+31749,What is the best laptop below 50000?,Which laptop is should I buy around 50000?,0.9799150228500366,False,yes,
+31944,"If aliens exist, how will they travel on Earth?",Is alien life possible?,0.8858290314674377,True,no,alien travel vs whether alien life exists
+32334,What are the best exercises for sciatica?,What's the best exercise for sciatica?,0.9843504428863524,False,yes,
+32626,"I´m 18, have a cool app idea, how do I find investors?",How can I find an investor for an app idea I have ? I'm 21 & in College,0.9123228788375854,False,yes,"ages differ, same request"
+33488,"Why do we ask questions in Quora, when we know that we get lot of search results in Google;) No offense :) :)",Why do people ask questions on Quora when they can easily find the answer for it on Google?,0.930791974067688,True,yes,
+33493,What is the difference between acting in a film and acting in a TV series?,What are the pros and cons between acting in a television series vs. a movie?,0.9011056423187256,False,yes,
+33956,What is the best platform/media/source to learn digital marketing?,Which platform is best for learning digital marketing?,0.9268780946731568,True,yes,
+34036,"Will Netflix bring back ""Firefly""?",Should Netflix bring back Firefly?,0.946161687374115,False,no,prediction (will) vs opinion (should)
+35030,Can someone give concise undisputable evidence that the lunar moon landing was fake?,Is there really NO chance that the moon landings were fake?,0.9879298210144044,False,unclear,evidence of a hoax vs whether it was one
+35420,How do I get rid of feeling sleepy in afternoon?,How do I stop feeling sleepy in the afternoon?,0.9226353168487548,False,yes,
+36660,It's good to have a long distance relationship?,"Long distance relationship, is it good?",0.9791887402534484,False,yes,
+36763,What does design want?,What do designers want?,0.9070605635643004,False,unclear,likely a typo for designers
+38609,Which is your favorite JUMLA of PM MODI?,What is the full name of PM Narendra Modi?,0.9778051376342772,False,no,different questions about Modi
+39116,Which is the best smartphone 2016?,What is the best smartphone for 2016?,0.9842227697372437,False,yes,
+39632,"Who are the most well known people that use Quora, and why?",Who are the best people to follow on Quora?,0.9202680587768556,False,no,famous users vs users to follow
+40030,Which is the best book for SQL?,What are the best books available to learn SQL?,0.9791586399078368,True,yes,
+40091,How do I stop an addiction?,How can I stop Quora addiction?,0.9515105485916138,False,no,any addiction vs Quora addiction
+41277,How do I make my penis bigger?,What do I do to make my dick bigger?,0.9697995185852052,False,yes,
+41616,What is your take on Donald Trump's win?,How trump won?,0.9680142402648926,False,unclear,opinion of the win vs how he won
+42105,What is the definition of civilization?,What is the meaning of civilization?,0.9655839800834656,True,yes,
+43099,Has anyone got state rank of Neet 2016?,Will a state ranking be alloted through NEET 2016?,0.9366058111190796,False,unclear,whether anyone got a rank vs whether ranks exist
+43243,How do I become a good sales representative?,How can I become a sales rep?,0.9481884837150574,True,unclear,good sales rep vs any sales rep
+43531,Have you ever seen Quora.vn?,"Have you had any experiences on Quora that felt ""magical?""",0.89716637134552,False,no,different questions about Quora
+43993,What is DaaS?,What is daa?,0.9317629337310792,False,no,different acronyms
+44213,How would life be different if it were to exist on a gas giant's moon?,Would life still exist on earth if the moon was gone?,0.9249569177627563,False,no,different scenarios
+44552,Is buying an iPhone 6 Plus worth it?,"I have the iPhone 6 Plus, is it worth it to upgrade?",0.9288285970687866,True,no,buying vs upgrading
+44933,How is your life after the divorce?,How did your life change after getting divorced?,0.9326732158660888,False,yes,
+45261,Why are so many questions posted to Quora that are so easily answered by using Google?,Why do people ask questions on Quora when they can easily find the answer for it on Google?,0.9193161725997924,True,yes,
+47459,What is ultimate goal of life?,What is the goal of life?,0.9857063293457032,False,yes,
+47661,Do Republicans prefer Hillary Clinton or Bernie Sanders as their presidential rival?,Are #NeverTrump republicans more likely to vote for Bernie Sanders or Hillary Clinton?,0.8714362382888794,True,no,different Republican groups
+47788,"If you could go back in time and change one thing, what would you choose?","If you could travel back in time, where would you go and what would you change?",0.9447176456451416,True,unclear,second also asks where to go
+47907,Why doesn't Hillary Clinton win the White House if she won the popular vote?,What is the number one reason not to vote for Hillary Clinton in 2016?,0.9597269296646118,False,no,different questions about Clinton
+48207,What would the world be like today if Adolf Hitler had never been born?,How different would the world be if Hitler never existed?,0.8720133304595947,True,yes,
+48366,How can I motivate myself to achieve what I want?,How do I motivate myself to achieve more?,0.9468578696250916,False,yes,
+48387,How can I know if my girlfriend is the right one for me?,How do I know if my girlfriend is the one I should marry?,0.8841181397438049,True,yes,
+48813,How can you make money?,What is the best advice to make money?,0.9630957841873168,False,yes,
+49122,Can we love two person at the same time?,Can a person love 2 people at the same time?,0.9330902099609376,True,yes,
+49527,How can I have longer session of sex?,How can I do sex for long time?,0.91447651386261,False,yes,
+49608,What is virgin or virginity?,What is the virgin?,0.8706707954406738,False,yes,
+49641,Does FIFA 16 crack has come out for pc?,Will I have to buy FIFA 16 or a cracked version that will come out a few days after its release?,0.9589253067970276,False,no,release of a crack vs whether to buy
+50333,How can I overcome a severe inferiority complex?,How can I overcome racial inferiority complex?,0.9138740301132202,False,no,general vs racial inferiority complex
+50499,Is there anything called black hole? If yes then what's the proof?,What is called a black hole?,0.9474873542785645,False,no,existence and proof vs definition
+50776,Why are people evil?,Why are some people evil? Are they born that way or does life make them evil?,0.8912419676780701,False,yes,
+50903,What are the best youtube channels for mechanical engineers?,What are some best YouTube channels for mechanical engineering?,0.9082213044166564,False,yes,
+51562,How can I become a Fashion designer?,What should I do to become a fashion designer?,0.9326804876327516,True,yes,
+51615,How can i find someone and get married with?,How can I find somebody to get married to?,0.9350183010101318,False,yes,
+51816,How do I find love?,How can I find real love?,0.9085572361946106,False,yes,
