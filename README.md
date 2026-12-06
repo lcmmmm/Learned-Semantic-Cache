@@ -1,12 +1,51 @@
 # Learned Semantic Cache for LLM Serving
 
-A semantic cache answers a new question with the stored answer of a similar, previously
-answered question. We compare seven verifiers that decide whether a cached answer can be
-reused, from exact string matching to a fine-tuned cross-encoder, on Quora Question Pairs
-with a leakage-free split. Each threshold is chosen on validation for a target precision
-of 0.90 or 0.95 (false-hit rates of 10% and 5%; 0.99 is unreachable for every verifier).
-The verifiers are evaluated on labelled test pairs (E1), by latency (E2) and in a
-simulated cache (E3).
+When can a cache reuse an answer to a similar question? This project compares seven verification methods on Quora Question Pairs (QQP). E1 measures how well each method recognizes duplicate pairs. E2 measures CPU latency per request. E3 simulates a stream of questions and counts how often the cache can correctly reuse an answer.
+
+## Key results
+
+At the threshold selected for 0.90 validation precision, M2 (cross-encoder) correctly served 6.79% of simulated requests from the cache. M3 (retrieve five candidates and rerank) reached 6.99%, while median latency rose from 36.3 to 88.1 ms on the reported single-thread CPU benchmark. The small difference in correct hits is difficult to resolve with the available duplicate labels. M1 (fine-tuned bi-encoder) reached 4.26% at 22.2 ms per request.
+
+The precision target determines the threshold on validation pairs. Precision can change on held-out pairs and again when the cache retrieves candidates. For M2, the same threshold yielded 0.892 precision on test pairs and a cluster-labelled false-hit rate of 27.8% among simulated cache hits.
+
+## Quick start
+
+Run the commands from the repository root. B0 uses exact matching and needs no model checkpoint.
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.evaluate b0
+.\.venv\Scripts\python.exe -m pytest
+```
+
+**macOS or Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.evaluate b0
+python -m pytest
+```
+
+The evaluation prints test metrics and writes a figure under `results/figures/`. Later examples use `python` from this virtual environment. In PowerShell, substitute `.\.venv\Scripts\python.exe` for `python` or activate the environment first.
+
+## Data and checkpoints
+
+The repository includes the [raw QQP file](data/raw/questions.csv) and the [processed splits](data/processed/). The supplied CSVs are ready for evaluation.
+
+| Split | Labelled pairs |
+|---|---:|
+| Train | 325,468 |
+| Validation | 40,569 |
+| Test | 38,294 |
+
+The split groups connected questions so that the same normalized question cannot appear across splits. Cache correctness uses a separate grouping built from labelled duplicate pairs. To regenerate the three CSVs from the supplied raw file, run `python -m scripts.make_splits` from the repository root. This writes to `data/processed/`. [Original dataset on Kaggle](https://www.kaggle.com/datasets/quora/question-pairs-dataset)
+
+B1–B3 use a pretrained MiniLM encoder and cache embeddings locally on first use. B2 and B3 can be fitted with the commands below. M1 and M2 require trained checkpoints. M3 uses both. See [Train on Colab](#train-on-colab-gpu) to produce them.
 
 ## Layout
 
@@ -40,20 +79,6 @@ notebooks/
   colab_train.ipynb
 tests/
 ```
-
-## Status
-
-| Part | Status |
-|---|---|
-| Data split, clusters, E1 metrics, B0 | done |
-| B1 (cosine threshold) | done |
-| B2 (logistic regression) | done |
-| B3 (MLP) | done |
-| M1 (fine-tuned bi-encoder, trained on Colab) | done |
-| M2 (cross-encoder, trained on Colab) | done |
-| M3 (retrieve with M1, rerank with M2) | done |
-| E2 latency | done |
-| E3 simulation and error analysis | done |
 
 ## B1: Cosine Threshold
 
@@ -210,6 +235,8 @@ since every E1 metric depends only on how the scores rank the pairs.
 
 ## E1 summary (test split)
 
+B0 uses a fixed normalized-text equality rule. It matched 14 test pairs, of which 10 were labelled duplicates. M3 scores an individual pair with M2 and therefore shares its E1 result. Its retrieval stage is evaluated in E2 and E3. PR-AUC here is average precision.
+
 Thresholds are chosen on validation; "unreachable" means no validation threshold
 that accepts at least 50 pairs reaches the target.
 
@@ -231,29 +258,7 @@ on test (0.900 against 0.880).
 python -m scripts.plot_e1      # figure: figures/e1_pr.png (scores cached in results/e1_scores/)
 ```
 
-## Run locally (CPU)
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Put `questions.csv` in `data/raw/` (see `data/raw/README.md`), then:
-
-```bash
-python -m scripts.make_splits
-python -m scripts.evaluate b0
-pytest
-```
-B2 and B3 encode every question once (≈15–20 min on CPU the first time) and cache the
-embeddings in `data/processed/emb/`; later runs reuse them.
-```bash
-python -m scripts.evaluate b2 --save-model checkpoints/b2.joblib   # fit and evaluate
-python -m scripts.evaluate b2 --load-model checkpoints/b2.joblib   # evaluate a saved model
-python -m scripts.evaluate b2 --drop-features absdiff prod         # feature-group ablation
-python -m scripts.evaluate b3 --save-model checkpoints/b3.pt       # fit and evaluate B3
-```
+## Evaluation outputs
 
 Each `evaluate` run also saves a figure (PR curves, precision and recall against the
 threshold, and a table of every operating point) to `results/figures/`, named like
@@ -278,7 +283,7 @@ or M2 checkpoint it is skipped.
 
 ```bash
 python -m scripts.latency                          # all verifiers with a checkpoint, 1 thread
-python -m scripts.latency --threads 4              # all cores
+python -m scripts.latency --threads 4              # four threads
 python -m scripts.latency b1 m1 m2 m3 --cache-sizes 10000 100000 0   # cache sizes, interleaved
 python -m scripts.plot_e2                          # figure: results/figures/e2_latency.png
 ```
@@ -342,7 +347,7 @@ question and scores it: B1, B2, B3 and M2 take the nearest cached question by th
 encoder, M1 by its own encoder, and M3 lets M2 rescore the top k by M1. The request is a
 hit if the score reaches the threshold that E1 chooses on validation for the target
 precision; B0 hits only on identical normalized text. A hit is correct if both questions
-share a duplicate cluster. Misses are answered by the LLM and added to the cache. The
+share a duplicate cluster. The simulation counts each miss as an LLM call and adds the question to the cache. The
 saved-call rate is the fraction of requests served by a correct hit; an oracle that
 reuses an answer whenever an equivalent question came earlier reaches 16.3%. The
 correctness rule is conservative: equivalent questions that no labelled pair links count
@@ -371,8 +376,7 @@ Results (%, hit rate / false-hit rate / saved-call rate; oracle saved-call rate 
 
 The ranking follows E1. At P >= 0.90, M2 saves 6.8% of the LLM calls, 1.6x M1 and 3.2x
 B1, while B2 saves almost none. Every verifier stays far below the oracle; the best,
-M3 with k = 5, reaches 43% of it. False-hit rates exceed the E1 targets (10% and 5%) for
-every verifier, and for M2 the stricter target barely lowers them (27.8% to 25.9%).
+M3 with k = 5, reaches 43% of it. For the learned and cosine-based verifiers, observed false-hit rates exceed the nominal error budgets corresponding to their reachable validation targets, and for M2 the stricter target barely lowers them (27.8% to 25.9%).
 
 The saved-call rate grows as the cache fills (`figures/e3_cache.png`, right). Over the
 last quarter of the stream, M2 saves 10.8% of the calls and the oracle 25.0%, against
@@ -407,6 +411,9 @@ may only mean that it reuses fewer unlabelled duplicates.
 
 ## Train on Colab (GPU)
 
-Only M1 and M2 need a GPU. In Colab: File → Open notebook → GitHub → this repo →
-`notebooks/colab_train.ipynb`. Checkpoints are saved to Google Drive; download them to
-`checkpoints/` to evaluate locally.
+Open [the training notebook](notebooks/colab_train.ipynb) in Google Colab and select a GPU runtime.
+
+1. Mount Google Drive using section 1. For the supplied split files, keep the cloned repository’s `data/processed/` and skip the split-building cell. To rebuild them in section 3, put `questions.csv` in `MyDrive/semcache/data/raw/` first.
+2. In section 2, set `REPO` to `github.com/lcmmmm/Learned-Semantic-Cache.git` and `BRANCH` to `main`. The supplied cell points to the original repository and requests a token. For a public repository, replace the token lookup and clone command with `!git clone -b {BRANCH} https://{REPO} /content/repo`. Keep the subsequent directory change and dependency installation. For a private repository, configure the notebook’s `GITHUB_TOKEN` secret.
+3. Train M1 and M2 in section 4. For local evaluation, copy the resulting Drive checkpoint directories into `checkpoints/m1/` and `checkpoints/m2/` at the repository root.
+4. To run the GPU cache simulation, use section 6 with the same `main` checkout and both trained checkpoints.
